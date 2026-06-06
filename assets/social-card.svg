@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Social share card (Open Graph / Twitter). 1200x630 is the standard size.
+     Note: some social platforms only render raster images (PNG/JPG); this SVG
+     is provided as a lightweight default and won't break the page if ignored. -->
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#FBF7F0"/>
+  <circle cx="1080" cy="80" r="320" fill="#E7F0EC"/>
+  <circle cx="120" cy="600" r="240" fill="#FBEFD6"/>
+  <g transform="translate(110 200)">
+    <circle cx="13.5" cy="16" r="9" fill="#2F6B5E" transform="scale(2)"/>
+    <circle cx="24" cy="12" r="9.5" fill="#E3A857" transform="scale(2)"/>
+    <circle cx="34.5" cy="16" r="9" fill="#2F6B5E" transform="scale(2)"/>
+    <path d="M48 36C60 46 62 64 48 80C34 64 36 46 48 36Z" fill="#2F6B5E" transform="scale(2)"/>
+  </g>
+  <text x="110" y="470" font-family="Georgia, serif" font-size="84" font-weight="600" fill="#222B26">Fennel &amp; Fetch</text>
+  <text x="114" y="540" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#5E6B63">Grooming with a gentle touch · Brighton</text>
+</svg>
