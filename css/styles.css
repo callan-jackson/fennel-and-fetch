@@ -224,7 +224,10 @@ strong { font-weight: 600; }
    content stays fully visible rather than blank — progressive enhancement. */
 .reveal { transition: opacity .6s ease, transform .6s ease; }
 html.js .reveal { opacity: 0; transform: translateY(22px); }
-.reveal.is-visible { opacity: 1; transform: none; }
+/* This MUST out-specify `html.js .reveal` above (it does: 0,3,1 vs 0,2,1) —
+   otherwise the hidden rule wins and the element never appears even after
+   .is-visible is added. */
+html.js .reveal.is-visible { opacity: 1; transform: none; }
 
 /* 8. -------------------------------------------------------- STATS BAND */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; text-align: center; }

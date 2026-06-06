@@ -241,26 +241,56 @@
   }
 
   // Reveal-on-scroll: fade/slide elements in as they enter the viewport.
+  //
+  // Implemented with a plain scroll listener rather than IntersectionObserver.
+  // IntersectionObserver proved unreliable on iOS Safari here (sections stayed
+  // hidden), and because the elements start at opacity:0 that left content
+  // permanently invisible. A scroll listener fires consistently everywhere, and
+  // this version "fails open": any error, an old browser, or a reduced-motion
+  // preference simply shows everything, and a safety timer guarantees content is
+  // never left hidden.
   function initReveal() {
-    var items = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      // Fallback: just show everything if the browser is very old.
-      items.forEach(function (i) { i.classList.add('is-visible'); });
-      return;
-    }
-    // threshold 0 = reveal the moment any part enters; the small negative
-    // bottom margin just delays it a touch so it animates in nicely. Using a
-    // low threshold makes reveals reliable even for tall sections and fast
-    // scrolling (a higher threshold can be "skipped" past and never fire).
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target); // animate once only
-        }
+    var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (!items.length) return;
+
+    var showAll = function () { items.forEach(function (el) { el.classList.add('is-visible'); }); };
+
+    // Respect reduced-motion (and bail out safely if matchMedia is unavailable).
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        showAll();
+        return;
+      }
+    } catch (e) { /* carry on */ }
+
+    var pending = items.slice();
+    var reveal = function () {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      pending = pending.filter(function (el) {
+        // Reveal once the element's top edge is a little inside the viewport.
+        if (el.getBoundingClientRect().top < vh - 30) { el.classList.add('is-visible'); return false; }
+        return true;
       });
-    }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
-    items.forEach(function (i) { io.observe(i); });
+      if (!pending.length) {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+      }
+    };
+
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () { reveal(); ticking = false; });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    reveal(); // reveal whatever is above the fold straight away
+
+    // Safety net: never leave content hidden. If the visitor hasn't scrolled
+    // (so nothing more has been revealed) a few seconds in, just show it all.
+    setTimeout(function () { if (pending.length) showAll(); }, 3000);
   }
 
   /* ------------------------------------------------------------------ INIT */
