@@ -6,7 +6,9 @@ studio, with an **online booking system** and a **login-gated staff dashboard**
 build step, no server required, so it runs anywhere static files can be hosted
 (GitHub Pages, Netlify, or just by opening the files locally).
 
-![Fennel & Fetch](assets/social-card.svg)
+[![Home page](docs/screenshots/home.png)](https://callan-jackson.github.io/fennel-and-fetch/)
+
+[![Booking flow](docs/screenshots/booking.png)](https://callan-jackson.github.io/fennel-and-fetch/book.html)
 
 **🔗 Live demo:** <https://callan-jackson.github.io/fennel-and-fetch/>
 &nbsp;·&nbsp; [Book an appointment](https://callan-jackson.github.io/fennel-and-fetch/book.html)
