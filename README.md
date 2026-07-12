@@ -8,6 +8,10 @@ build step, no server required, so it runs anywhere static files can be hosted
 
 ![Fennel & Fetch](assets/social-card.svg)
 
+**🔗 Live demo:** <https://callan-jackson.github.io/fennel-and-fetch/>
+&nbsp;·&nbsp; [Book an appointment](https://callan-jackson.github.io/fennel-and-fetch/book.html)
+&nbsp;·&nbsp; [Staff dashboard](https://callan-jackson.github.io/fennel-and-fetch/admin.html) (demo login `admin` / `fennel2026`)
+
 ---
 
 ## ✨ What it does
@@ -49,7 +53,9 @@ Because everything is static, you can simply open `index.html` in your browser.
 5. Wait a minute, then your site is live at
    `https://<your-username>.github.io/<your-repo-name>/`
 
-That's it — the booking form and admin dashboard all work on the live site.
+This repo is deployed exactly this way — you can see it running at
+<https://callan-jackson.github.io/fennel-and-fetch/>. The booking form and admin
+dashboard all work on the live site.
 
 ---
 
