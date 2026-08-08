@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" alt="Fennel &amp; Fetch" width="340">
+</p>
+
 # Fennel &amp; Fetch — Dog Grooming Studio Website
 
 A polished, fully responsive website for a (fictional) Brighton dog grooming
