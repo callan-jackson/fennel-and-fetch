@@ -494,7 +494,5 @@ table.bookings { width: 100%; border-collapse: collapse; min-width: 760px; }
 .toast--error { background: var(--c-danger); }
 .toast__icon { display: grid; place-items: center; }
 
-/* Logo mark colouring — the SVG paw uses `currentColor` for its sage parts so
-   it can adapt to context: sage on light surfaces, white on dark ones. */
-.logo-mark { color: var(--c-primary); }
-.site-footer .logo-mark, .about__art .logo-mark { color: #fff; }
+/* Logo mark — circular emblem image; keep it round if the source changes. */
+.logo-mark { border-radius: 50%; }
